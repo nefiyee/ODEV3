@@ -1,0 +1,23 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="GORSEL3.Views.YapilacaklarPage">
+
+    <Grid RowDefinitions="Auto, *" Padding="20" RowSpacing="15">
+        <VerticalStackLayout Grid.Row="0" Spacing="10">
+            <Frame Padding="5" CornerRadius="10" BackgroundColor="White">
+                <Entry x:Name="GorevEntry" Placeholder="Görev yaz..." TextColor="Black" />
+            </Frame>
+            <Button Text="Görev Ekle" Clicked="OnGorevEkleClicked" BackgroundColor="HotPink" />
+        </VerticalStackLayout>
+
+        <CollectionView Grid.Row="1" x:Name="GorevlerList">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Margin="0,5" Padding="10" BackgroundColor="#2C2C2C">
+                        <Label Text="{Binding Baslik}" TextColor="White" FontSize="16" />
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="GORSEL3.Views.HavaDurumuPage"
+             Title="Hava Durumu">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+            <Entry x:Name="SehirEntry" Placeholder="Şehir adı girin..." TextColor="White" />
+            <Button Text="Hava Durumu Getir" Clicked="OnSehirAraClicked" BackgroundColor="DeepSkyBlue" />
+
+            <Label x:Name="DereceLabel" FontSize="28" TextColor="Yellow" HorizontalOptions="Center" Margin="0,10" />
+
+            <Label Text="Kayıtlı Şehirler" FontSize="18" TextColor="Gray" />
+
+            <CollectionView x:Name="HavaDurumuList">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame BackgroundColor="#1e1e1e" Margin="0,5" Padding="10">
+                            <Grid ColumnDefinitions="*, Auto">
+                                <VerticalStackLayout Grid.Column="0">
+                                    <Label Text="{Binding Sehir}" FontSize="20" FontAttributes="Bold" TextColor="White" />
+                                    <Label Text="{Binding Derece}" FontSize="16" TextColor="LightSkyBlue" />
+                                </VerticalStackLayout>
+                                <Button Grid.Column="1" Text="Sil" Clicked="OnSilClicked" 
+                                        CommandParameter="{Binding .}" BackgroundColor="Red" />
+                            </Grid>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

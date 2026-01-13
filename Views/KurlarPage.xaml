@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="GORSEL3.Views.KurlarPage"
+             Title="Güncel Kurlar"
+             BackgroundColor="{AppThemeBinding Light=White, Dark=#121212}">
+
+    <Grid RowDefinitions="Auto, Auto, *">
+        <Grid Grid.Row="0" BackgroundColor="HotPink" Padding="15" ColumnDefinitions="*, Auto">
+            <Label Text="Döviz Piyasası" TextColor="White" FontSize="20" FontAttributes="Bold" VerticalOptions="Center"/>
+            <Button Grid.Column="1" Text="🔄" Clicked="OnRefreshClicked" BackgroundColor="Transparent" TextColor="White" FontSize="22"/>
+        </Grid>
+
+        <Grid Grid.Row="1" BackgroundColor="{AppThemeBinding Light=#F0F0F0, Dark=#1E1E1E}" Padding="10" ColumnDefinitions="*,*,*,*,Auto">
+            <Label Grid.Column="0" Text="Tür" FontAttributes="Bold" TextColor="Orange"/>
+            <Label Grid.Column="1" Text="Alış" FontAttributes="Bold" TextColor="Orange" HorizontalTextAlignment="Center"/>
+            <Label Grid.Column="2" Text="Satış" FontAttributes="Bold" TextColor="Orange" HorizontalTextAlignment="Center"/>
+            <Label Grid.Column="3" Text="Fark" FontAttributes="Bold" TextColor="Orange" HorizontalTextAlignment="Center"/>
+            <Label Grid.Column="4" Text="Yön" FontAttributes="Bold" TextColor="Orange" WidthRequest="40" HorizontalTextAlignment="Center"/>
+        </Grid>
+
+        <Grid Grid.Row="2">
+            <ActivityIndicator x:Name="LoadingIndicator" 
+                               VerticalOptions="Center" 
+                               HorizontalOptions="Center" 
+                               Color="HotPink" 
+                               ZIndex="1" />
+
+            <CollectionView x:Name="KurlarList">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Grid Padding="10" ColumnDefinitions="*,*,*,*,Auto">
+                            <BoxView Grid.ColumnSpan="5" HeightRequest="1" BackgroundColor="{AppThemeBinding Light=#EEE, Dark=#333}" VerticalOptions="End"/>
+                            <Label Grid.Column="0" Text="{Binding Tur}" FontAttributes="Bold" TextColor="Orange" VerticalOptions="Center"/>
+                            <Label Grid.Column="1" Text="{Binding Alis}" TextColor="{AppThemeBinding Light=Black, Dark=White}" HorizontalTextAlignment="Center" VerticalOptions="Center"/>
+                            <Label Grid.Column="2" Text="{Binding Satis}" TextColor="{AppThemeBinding Light=Black, Dark=White}" HorizontalTextAlignment="Center" VerticalOptions="Center"/>
+                            <Label Grid.Column="3" Text="{Binding Fark}" TextColor="{AppThemeBinding Light=Black, Dark=White}" HorizontalTextAlignment="Center" VerticalOptions="Center"/>
+                            <Label Grid.Column="4" Text="{Binding Yon}" TextColor="{Binding YonRenk}" FontSize="20" WidthRequest="40" HorizontalTextAlignment="Center" VerticalOptions="Center"/>
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </Grid>
+    </Grid>
+</ContentPage>

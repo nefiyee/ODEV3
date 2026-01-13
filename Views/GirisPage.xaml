@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="GORSEL3.Views.GirisPage" Title="Profilim"
+             BackgroundColor="{StaticResource Tertiary}">
+    <VerticalStackLayout Padding="30" Spacing="20" VerticalOptions="Center">
+        <Frame CornerRadius="75" HeightRequest="200" WidthRequest="200" HorizontalOptions="Center" Padding="0">
+            <Image Source="nefiye.jpg" Aspect="AspectFill"/>
+        </Frame>
+        <Label Text="Nefiye ACAR" FontSize="24" FontAttributes="Bold" HorizontalOptions="Center" TextColor="{StaticResource Primary}"/>
+        <Label Text="23010310002" FontSize="18" HorizontalOptions="Center" TextColor="Gray"/>
+        <Label Text="Bartın Üniversitesi Bilgisayar Mühendisliği Bölümü" HorizontalOptions="Center" TextColor="{StaticResource Secondary}"/>
+    </VerticalStackLayout>
+</ContentPage>
